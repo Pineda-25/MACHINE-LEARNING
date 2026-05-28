@@ -1,10 +1,8 @@
-// EJERCICIO 1 - Deteccion de Imagenes con MobileNet
-
 let classifier
 let img
 
 let imagenes = ['avion.jpg', 'balon.jpg', 'carro.jpg', 'mesa.jpg', 'perro.jpg']
-let etiquetas = [' ', ' ', ' ', ' ', ' ']
+let etiquetas = ['Avión', 'Balón', 'Carro', 'Mesa', 'Perro']
 
 function preload(){
     classifier = ml5.imageClassifier('MobileNet')
@@ -32,6 +30,7 @@ function draw(){
 function crearMiniaturas(){
     let galeria = document.getElementById('galeria')
     for(let i = 0; i < imagenes.length; i++){
+        
         let div = document.createElement('div')
         div.className = 'miniatura'
         div.id = 'mini-' + i
