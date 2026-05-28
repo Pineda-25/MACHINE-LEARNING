@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Machine Learning</title>
+    <link rel="stylesheet" href="CSS/estilos.css" />
+  </head>
+  <body>
+    <div class="contenedor-principal">
+      <aside class="sidebar">
+        <div class="logo">
+          <h2>MACHINE LEARNING</h2>
+        </div>
+
+        <ul class="menu-ejercicios">
+          <li class="menu-item">
+            <a
+              href="VIEWS/EJERCICIO_1.html"
+              target="visorEjercicios"
+              class="menu-ejercicio activo"
+            >
+              <span class="num">01</span> Detección de Imágenes
+            </a>
+          </li>
+          <li class="menu-item">
+            <a
+              href="VIEWS/EJERCICIO_2.html"
+              target="visorEjercicios"
+              class="menu-ejercicio"
+            >
+              <span class="num">02</span> Trazado de Línea
+            </a>
+          </li>
+          <li class="menu-item">
+            <a
+              href="VIEWS/EJERCICIO_3.html"
+              target="visorEjercicios"
+              class="menu-ejercicio"
+            >
+              <span class="num">03</span> Partes del Rostro
+            </a>
+          </li>
+          <li class="menu-item">
+            <a
+              href="VIEWS/EJERCICIO_4.html"
+              target="visorEjercicios"
+              class="menu-ejercicio"
+            >
+              <span class="num">04</span> Teachable Machine
+            </a>
+          </li>
+          <li class="menu-item">
+            <a
+              href="VIEWS/EJERCICIO_5.html"
+              target="visorEjercicios"
+              class="menu-ejercicio"
+            >
+              <span class="num">05</span> Alerta de Presencia
+            </a>
+          </li>
+          <li class="menu-item">
+            <a
+              href="VIEWS/PREGUNTAS.html"
+              target="visorEjercicios"
+              class="menu-ejercicio"
+            >
+              <span class="num">P</span> Preguntas
+            </a>
+          </li>
+        </ul>
+      </aside>
+
+      <iframe
+        name="visorEjercicios"
+        class="contenido-visor"
+        src="VIEWS/EJERCICIO_1.html"
+        title="Visor de Ejercicios"
+      >
+      </iframe>
+    </div>
+
+    <script>
+      document.querySelectorAll(".menu-ejercicio").forEach((link) => {
+        link.addEventListener("click", function () {
+          document
+            .querySelectorAll(".menu-ejercicio")
+            .forEach((l) => l.classList.remove("activo"));
+          this.classList.add("activo");
+        });
+      });
+    </script>
+  </body>
+</html>
