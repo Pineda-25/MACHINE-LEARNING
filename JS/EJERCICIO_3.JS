@@ -3,7 +3,8 @@ let video
 let faces = []
 let options = {
     maxFaces: 1,
-    refineLandmarks: false
+    refineLandmarks: false,
+    flipHorizontal: false
 }
 
 function preload(){
@@ -19,8 +20,6 @@ function setup(){
     video.hide()
 
     faceMesh.detectStart(video, gotFaces)
-
-    document.getElementById('estado-carga').style.display = 'none'
 }
 
 function draw(){
