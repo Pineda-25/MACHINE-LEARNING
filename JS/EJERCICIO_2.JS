@@ -1,3 +1,4 @@
+
 let handPose
 let video
 let hands = []
@@ -15,8 +16,6 @@ function setup(){
     video.hide()
 
     handPose.detectStart(video, gotHands)
-
-    document.getElementById('estado-carga').style.display = 'none'
 }
 
 function draw(){
