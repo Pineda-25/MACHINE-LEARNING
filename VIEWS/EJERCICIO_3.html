@@ -12,7 +12,7 @@
 
     <div class="ej-header">
         <h1>Ejercicio 3 — Detección de Partes del Rostro</h1>
-        <p>Selecciona qué parte del rostro detectar y el color de los puntos</p>
+        <p>Selecciona qué parte del rostro detectar y el color de los puntos. Detección en tiempo real con FaceMesh</p>
     </div>
 
     <div class="card">
@@ -26,6 +26,7 @@
                 <option value="leftEyebrow">Ceja Izquierda</option>
                 <option value="rightEyebrow">Ceja Derecha</option>
                 <option value="faceOval">Óvalo del Rostro</option>
+                <option value="noseTip">Nariz</option>
             </select>
 
             <label for="color-puntos">Color:</label>
@@ -33,7 +34,6 @@
         </div>
 
         <div class="canvas-wrap" id="canvas-container"></div>
-        <p id="estado-carga" class="cargando" style="margin-top:10px;">Cargando modelo FaceMesh...</p>
 
         <div class="resultado-box" id="resultado" style="margin-top:15px;">
             <div class="label-nombre" style="font-size:16px;">Inicializando cámara...</div>
