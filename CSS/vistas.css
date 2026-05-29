@@ -14,44 +14,50 @@ body {
 
 /* HEADER */
 .ej-header {
-    background: #2a2a2a;
+    background: #222;
     color: white;
     padding: 22px 30px;
     border-radius: 10px;
     margin-bottom: 22px;
-    border-left: 4px solid #666666;
+    border-left: 4px solid #555;
 }
 
 .ej-header h1 {
     font-size: 20px;
     margin-bottom: 5px;
-    color: #ffffff;
+    color: #fff;
 }
 
 .ej-header p {
     font-size: 13px;
-    color: #888888;
+    color: #aaa;
 }
 
 /* CARD */
 .card {
-    background: #2a2a2a;
+    background: #222;
     border-radius: 10px;
     padding: 22px;
     margin-bottom: 18px;
-    border: 1px solid #444444;
+    border: 1px solid #333;
 }
 
 /* CANVAS */
 .canvas-wrap {
     display: flex;
     justify-content: center;
-    margin: 10px 0;
+    margin: 20px 0;
+}
+
+#canvas-container {
+    display: flex;
+    justify-content: center;
+    margin: 20px 0;
 }
 
 .canvas-wrap canvas,
 #canvas-container canvas {
-    border: 2px solid #444444;
+    border: 2px solid #444;
     border-radius: 8px;
     display: block;
     max-width: 100%;
@@ -59,7 +65,7 @@ body {
 
 /* RESULTADO BOX */
 .resultado-box {
-    background: #0d0d0d;
+    background: #2a2a2a;
     color: #e0e0e0;
     padding: 18px 22px;
     border-radius: 8px;
@@ -71,61 +77,81 @@ body {
     justify-content: center;
     font-size: 16px;
     font-weight: 600;
-    border: 1px solid #444444;
+    border: 1px solid #444;
     margin-top: 14px;
 }
 
 .label-nombre {
     font-size: 20px;
-    color: #ffffff;
+    color: #fff;
     font-weight: 800;
     margin-bottom: 5px;
 }
 
 .label-conf {
     font-size: 13px;
-    color: #888888;
+    color: #999;
 }
 
 /* GALERIA */
 .galeria-miniaturas {
-    display: flex;
-    gap: 14px;
-    flex-wrap: wrap;
-    justify-content: center;
-    padding: 16px;
-    background: #0d0d0d;
-    border-radius: 8px;
-    margin-bottom: 16px;
-    border: 1px solid #444444;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+    gap: 18px;
+    padding: 20px;
+    background: #2a2a2a;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
 }
 
 .miniatura {
     cursor: pointer;
-    border: 3px solid #444444;
-    padding: 5px;
-    border-radius: 8px;
-    background: #2a2a2a;
+    border: 3px solid #444;
+    border-radius: 10px;
+    background: #1a1a1a;
+    transition: all 0.3s ease;
+    overflow: hidden;
+    text-align: center;
+    padding: 8px;
 }
 
 .miniatura img {
-    width: 115px;
-    height: 115px;
+    width: 100%;
+    aspect-ratio: 1;
     object-fit: cover;
     display: block;
-    border-radius: 5px;
+    border-radius: 6px;
 }
 
 .miniatura p {
-    text-align: center;
     font-size: 11px;
-    color: #888888;
-    margin-top: 5px;
+    color: #aaa;
+    margin-top: 6px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
 }
 
-.miniatura:hover,
+.miniatura:hover {
+    border-color: #777;
+    background: #2a2a2a;
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+}
+
 .miniatura.activa {
-    border-color: #666666;
+    border-color: #fff;
+    background: #333;
+    box-shadow: 0 6px 16px rgba(255,255,255,0.2);
+}
+
+.miniatura.activa p {
+    color: #fff;
+    font-weight: 700;
 }
 
 /* PREDICCION LAYOUT */
@@ -148,7 +174,7 @@ body {
 
 .controles label {
     font-weight: 600;
-    color: #cccccc;
+    color: #aaa;
     font-size: 14px;
 }
 
@@ -156,16 +182,17 @@ body {
 .controles input[type="color"] {
     padding: 7px 12px;
     border-radius: 7px;
-    border: 1px solid #444444;
-    background: #0d0d0d;
+    border: 1px solid #444;
+    background: #2a2a2a;
     color: #e0e0e0;
     font-size: 13px;
     cursor: pointer;
+    transition: border-color 0.2s;
 }
 
 .controles select:focus,
 .controles select:hover {
-    border-color: #666666;
+    border-color: #777;
     outline: none;
 }
 
@@ -177,20 +204,21 @@ body {
 
 /* BARRA DE PROGRESO */
 .barra-container {
-    background: #0d0d0d;
+    background: #333;
     border-radius: 30px;
     height: 26px;
     overflow: hidden;
     margin: 12px 0;
-    border: 1px solid #444444;
+    border: 1px solid #444;
     position: relative;
 }
 
 .barra-progreso {
     height: 100%;
     width: 0%;
-    background: #666666;
+    background: linear-gradient(90deg, #777, #fff);
     border-radius: 30px;
+    transition: width 0.3s ease;
 }
 
 .barra-label {
@@ -208,15 +236,15 @@ body {
 
 /* ALARMA */
 .alarma-box {
-    background: #2a2a2a;
-    color: white;
+    background: #333;
+    color: #fff;
     font-size: 17px;
     font-weight: 800;
     text-align: center;
     padding: 16px;
     border-radius: 8px;
     display: none;
-    border: 2px solid #555;
+    border: 2px solid #666;
     animation: pulso 0.5s infinite alternate;
     margin-top: 14px;
 }
@@ -230,7 +258,7 @@ body {
 .tm-display {
     font-size: 38px;
     font-weight: 900;
-    color: #c8d8e8;
+    color: #fff;
     text-align: center;
     padding: 16px;
     min-height: 70px;
@@ -238,7 +266,7 @@ body {
 
 .tm-porcentaje {
     font-size: 16px;
-    color: #778ca3;
+    color: #aaa;
     margin-top: 4px;
 }
 
@@ -246,7 +274,7 @@ body {
 .cargando {
     text-align: center;
     padding: 16px;
-    color: #778ca3;
+    color: #999;
     font-size: 13px;
 }
 
@@ -255,8 +283,8 @@ body {
     display: inline-block;
     width: 16px;
     height: 16px;
-    border: 2px solid #2a3a5c;
-    border-top-color: #4a7fc1;
+    border: 2px solid #444;
+    border-top-color: #ddd;
     border-radius: 50%;
     animation: spin 0.8s linear infinite;
     vertical-align: middle;
