@@ -4,21 +4,7 @@
 
 ![Estado](https://img.shields.io/badge/estado-activo-brightgreen) ![Licencia](https://img.shields.io/badge/licencia-MIT-blue) ![Version](https://img.shields.io/badge/version-1.0.0-orange)
 
----
 
-##  Tabla de Contenidos
-
-- [Descripción General](#-descripción-general)
-- [Tecnologías Utilizadas](#-tecnologías-utilizadas)
-- [Requisitos del Sistema](#-requisitos-del-sistema)
-- [Cómo Clonar el Proyecto](#-cómo-clonar-el-proyecto)
-- [Instalación](#-instalación)
-- [Cómo Ejecutar](#-cómo-ejecutar)
-- [Estructura del Proyecto](#-estructura-del-proyecto)
-- [Ejercicios Disponibles](#-ejercicios-disponibles)
-- [En Qué Se Basa](#-en-qué-se-basa)
-- [Notas Importantes](#-notas-importantes)
-- [Solución de Problemas](#-solución-de-problemas)
 
 ---
 
