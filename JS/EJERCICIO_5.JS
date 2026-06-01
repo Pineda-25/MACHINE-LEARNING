@@ -1,71 +1,79 @@
-let detector, video, rostros = []
-let tiempoInicio = 0, alarmaActiva = false, tiempoUltimoSonido = 0
+let video;
+let detector;
+let detections = [];
+let personaDetectada = false;
+let tiempoInicio = 0;
+let ultimaVoz = 0;
 
 function preload(){
-    detector = ml5.faceMesh()
+  detector = ml5.objectDetection("cocossd");
 }
 
-function setup(){
-    let canvas = createCanvas(640, 480)
-    canvas.parent('canvas-container')
-    video = createCapture(VIDEO)
-    video.size(640, 480)
-    video.hide()
-    detector.detectStart(video, obtenerResultado)
+function setup() {
+  createCanvas(640, 480);
+  video = createCapture(VIDEO);
+  video.size(width, height);
+  video.hide();
+  detector.detectStart(video, gotDetections);
 }
 
-function obtenerResultado(resultado){
-    rostros = resultado
+function reproducirVoz(texto) {
+  const message = new SpeechSynthesisUtterance(texto);
+  message.lang = "es-ES";
+  message.rate = 1;
+  window.speechSynthesis.speak(message);
 }
 
-function draw(){
-    image(video, 0, 0, 640, 480)
-
-    let tieneRostro = rostros.length > 0
-
-    if(tieneRostro && !tiempoInicio){
-        tiempoInicio = millis()
+function gotDetections(results) {
+  detections = results;
+  let hayPersona = detections.some(d => d.label === "person");
+  
+  if (hayPersona) {
+    if (!personaDetectada) {
+      personaDetectada = true;
+      tiempoInicio = millis();
+      ultimaVoz = 0;
     }
-    if(!tieneRostro){
-        tiempoInicio = 0
-        alarmaActiva = false
-    }
-
-    let segundosTranscurridos = tiempoInicio ? (millis() - tiempoInicio) / 1000 : 0
-
-    if(segundosTranscurridos >= 5 && !alarmaActiva){
-        alarmaActiva = true
-    }
-
-    if(alarmaActiva && tieneRostro){
-        fill(200, 50, 50, 180)
-        noStroke()
-        rect(0, 0, 640, 40)
-        fill(255)
-        textAlign(CENTER, CENTER)
-        textSize(18)
-        text('¡ALERTA!', 320, 20)
-        
-        if(millis() - tiempoUltimoSonido > 300){
-            reproducirAlarma()
-            tiempoUltimoSonido = millis()
-        }
-    }
+  } else {
+    personaDetectada = false;
+  }
 }
 
-function reproducirAlarma(){
-    let contexto = new (window.AudioContext || window.webkitAudioContext)()
-    let oscilador = contexto.createOscillator()
-    let ganancia = contexto.createGain()
+function draw() {
+  image(video, 0, 0);
+
+  for (let i = 0; i < detections.length; i++) {
+    let detection = detections[i];
+    if (detection.label === "person") {
+      stroke(255, 0, 0);
+      strokeWeight(4);
+      noFill();
+      rect(detection.x, detection.y, detection.width, detection.height);
+      
+      noStroke();
+      fill(255, 0, 0);
+      textSize(20);
+      text("PERSONA", detection.x + 10, detection.y + 24);
+    }
+  }
+  
+  if (personaDetectada) {
+    let segundos = Math.floor((millis() - tiempoInicio) / 1000);
     
-    oscilador.connect(ganancia)
-    ganancia.connect(contexto.destination)
-    
-    oscilador.frequency.setValueAtTime(1000, contexto.currentTime)
-    oscilador.frequency.setValueAtTime(500, contexto.currentTime + 0.1)
-    ganancia.gain.setValueAtTime(0.3, contexto.currentTime)
-    ganancia.gain.setValueAtTime(0, contexto.currentTime + 0.3)
-    
-    oscilador.start(contexto.currentTime)
-    oscilador.stop(contexto.currentTime + 0.3)
+    if (segundos >= 5) {
+      fill(255, 0, 0, 120);
+      rect(0, 0, width, height);
+      
+      fill(255);
+      textSize(64);
+      textAlign(CENTER, CENTER);
+      text("¡ALERTA!", width / 2, height / 2);
+      
+      let tiempoActual = millis();
+      if (tiempoActual - ultimaVoz > 1000) {
+        reproducirVoz("Alerta");
+        ultimaVoz = tiempoActual;
+      }
+    }
+  }
 }
