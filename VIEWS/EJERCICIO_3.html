@@ -1,45 +1,48 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Ejercicio 3 - Partes del Rostro</title>
     <script src="https://cdn.jsdelivr.net/npm/p5@1.11.13/lib/p5.min.js"></script>
     <script src="https://unpkg.com/ml5@1/dist/ml5.min.js"></script>
-    <link rel="stylesheet" href="../CSS/vistas.css">
-</head>
-<body>
-
+    <link rel="stylesheet" href="../CSS/vistas.css" />
+  </head>
+  <body>
     <div class="ej-header">
-        <h1>Ejercicio 3 — Detección de Partes del Rostro</h1>
-        <p>Selecciona qué parte del rostro detectar y el color de los puntos. Detección en tiempo real con FaceMesh</p>
+      <h1>Ejercicio 3 — Detección de Partes del Rostro</h1>
+      <p>
+        Selecciona qué parte del rostro detectar y el color de los puntos.
+        Detección en tiempo real con FaceMesh
+      </p>
     </div>
 
     <div class="card">
-        <div class="controles">
-            <label for="parte">Parte del rostro:</label>
-            <select id="parte">
-                <option value="todos">Todos los puntos (468)</option>
-                <option value="lips">Labios</option>
-                <option value="leftEye">Ojo Izquierdo</option>
-                <option value="rightEye">Ojo Derecho</option>
-                <option value="leftEyebrow">Ceja Izquierda</option>
-                <option value="rightEyebrow">Ceja Derecha</option>
-                <option value="faceOval">Óvalo del Rostro</option>
-                <option value="noseTip">Nariz</option>
-            </select>
+      <div class="controles">
+        <label for="parte">Parte del rostro:</label>
+        <select id="parte">
+          <option value="todos">Todos los puntos (468)</option>
+          <option value="lips">Labios</option>
+          <option value="leftEye">Ojo Izquierdo</option>
+          <option value="rightEye">Ojo Derecho</option>
+          <option value="leftEyebrow">Ceja Izquierda</option>
+          <option value="rightEyebrow">Ceja Derecha</option>
+          <option value="faceOval">Óvalo del Rostro</option>
+        </select>
 
-            <label for="color-puntos">Color:</label>
-            <input type="color" id="color-puntos" value="#00ff00">
+        <label for="color-puntos">Color:</label>
+        <input type="color" id="color-puntos" value="#00ff00" />
+      </div>
+
+      <div class="canvas-wrap" id="canvas-container"></div>
+
+      <div class="resultado-box" id="resultado" style="margin-top: 15px">
+        <div class="label-nombre" style="font-size: 16px">
+          Inicializando cámara...
         </div>
-
-        <div class="canvas-wrap" id="canvas-container"></div>
-
-        <div class="resultado-box" id="resultado" style="margin-top:15px;">
-            <div class="label-nombre" style="font-size:16px;">Inicializando cámara...</div>
-        </div>
+      </div>
     </div>
 
     <script src="../JS/EJERCICIO_3.JS"></script>
-</body>
+  </body>
 </html>
